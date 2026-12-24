@@ -57,18 +57,23 @@ h1 { margin:0; font-size:clamp(20px,3vw,29px); letter-spacing:.07em; }
 .hud-meta { color:#8cf0bc; font-size:11px; font-weight:700; display:flex; justify-content:center; gap:8px; align-items:center; margin-top:2px; }
 .hud-meta span { background:rgba(0,0,0,0.3); padding:4px 9px; border-radius:7px; box-shadow:inset 0 1px 2px rgba(0,0,0,0.4); }
 
-/* Projected 3D City Labels (Exactly centered) */
+/* Projected 3D City Labels */
 #labelsLayer { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:2; }
 .city-label {
   position:absolute; transform:translate(-50%, -50%);
-  white-space:nowrap; font-size:11px; font-weight:700; color:#e8f3ff;
+  white-space:nowrap; 
+  font-size:9px; /* Smaller base font */
+  font-weight:700; color:#e8f3ff;
   background:rgba(7, 20, 38, 0.78); border:1px solid rgba(110, 175, 255, 0.35);
-  padding:3px 8px; border-radius:99px;
+  padding:2px 6px; /* Tighter padding */
+  border-radius:99px; letter-spacing:0.02em;
   backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
   text-shadow:0 1px 2px #000;
-  transition:opacity 0.12s linear; will-change:transform, opacity;
+  transition:opacity 0.12s linear, font-size 0.2s, padding 0.2s; will-change:transform, opacity;
 }
 .city-label.active {
+  font-size:11px; /* Active stop scales up so it's easy to read */
+  padding:3px 8px;
   color:#ffe39e; border-color:rgba(255, 212, 119, 0.85); background:rgba(40, 26, 8, 0.9);
   box-shadow:0 0 16px rgba(255, 212, 119, 0.25); z-index:3;
 }
