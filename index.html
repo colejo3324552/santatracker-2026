@@ -1,136 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Global Santa Tracker</title>
-  <link rel="stylesheet" href="styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Santa Tracker</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.bottom{grid-template-columns:1fr 1fr 1fr}
+.feed-item{display:flex;gap:10px;padding:8px 0;font-size:11px;color:var(--muted)}
+.feed-item strong{display:block;color:var(--text)}
+@media(max-width:950px){.bottom{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-
 <div class="shell">
-  <header>
-    <div class="brand">
-      <div class="brand-mark">🎅</div>
-      <div>
-        <h1>COMMAND CENTER</h1>
-        <div class="subtitle">GLOBAL TRACKING NETWORK</div>
+<header>
+  <div class="brand"><div class="brand-mark">🎅</div><div><h1>COMMAND CENTER</h1><div class="subtitle">GLOBAL TRACKING NETWORK</div></div></div>
+  <div class="live-pill"><span class="live-dot"></span><span id="networkState">SYSTEM READY</span></div>
+</header>
+<div class="hero">
+  <div class="panel map-panel">
+    <div class="panel-head"><div class="map-title">Orbital View</div><div class="map-status" id="mapStatus"></div></div>
+    <div id="map">
+      <div class="globe-loading" id="globeLoading">CALIBRATING SENSORS...</div>
+      <div id="labelsLayer"></div>
+      <div class="next-stop-hud" id="nextStopHud">
+        <div class="hud-eyebrow">NEXT STOP</div><div class="hud-dest" id="hudDestination"></div><div class="hud-local-time" id="hudLocalTime"></div>
+        <div class="hud-meta"><span id="hudMiles"></span><span id="hudTime"></span></div>
       </div>
-    </div>
-    <div class="live-pill">
-      <span class="live-dot"></span><span id="networkState">SYSTEM READY</span>
-    </div>
-  </header>
-
-  <div class="hero">
-    <!-- Map Container -->
-    <div class="panel map-panel">
-      <div class="panel-head">
-        <div>
-          <div class="eyebrow">Sector 1</div>
-          <div class="map-title">Orbital View</div>
-        </div>
-        <div class="map-status" id="mapStatus">
-          AWAITING DEPARTURE<br>DEC 24 • 04:00 CST
-        </div>
-      </div>
-
-      <div id="map">
-        <div class="globe-loading" id="globeLoading">CALIBRATING SENSORS...</div>
-        <div id="labelsLayer"></div>
-        
-        <!-- Next Stop HUD -->
-        <div class="next-stop-hud" id="nextStopHud">
-          <div class="hud-eyebrow">NEXT STOP</div>
-          <div class="hud-dest" id="hudDestination">Loading...</div>
-          <div class="hud-local-time" id="hudLocalTime">11:59 PM LOCAL</div>
-          <div class="hud-meta">
-            <span id="hudMiles">0 mi</span>
-            <span id="hudTime">0s</span>
-          </div>
-        </div>
-
-        <div class="map-hint">Drag to rotate • Scroll to zoom</div>
-        <div class="map-controls">
-          <button id="cinematicBtn" title="Cinematic Mode">🎬</button>
-          <button id="audioBtn" title="Toggle Sound">🔇</button>
-          <button id="sunModeBtn" title="Live Day/Night">◐</button>
-          <button id="followBtn" class="active" title="Follow Santa">🎥</button>
-          <button id="zoomInBtn" title="Zoom In">+</button>
-          <button id="zoomOutBtn" title="Zoom Out">−</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Telemetry Sidebar -->
-    <div class="sidebar">
-      <div class="panel status-card">
-        <div class="status-heading">
-          <h2>Mission Status</h2>
-          <div class="mini-tag" id="missionTag">STANDBY</div>
-        </div>
-        <div class="main-status" id="mainStatus">Santa is preparing...</div>
-        <div class="status-copy" id="statusCopy">
-          The North Pole team is getting everything ready. Tracking begins when Christmas arrives in the world’s earliest time zone.
-        </div>
-        
-        <div class="countdown" id="countdown">
-          <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label">DAYS</div></div>
-          <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">HRS</div></div>
-          <div class="time-box"><div class="time-num" id="minutes">00</div><div class="time-label">MIN</div></div>
-          <div class="time-box"><div class="time-num" id="seconds">00</div><div class="time-label">SEC</div></div>
-        </div>
-      </div>
-
-      <div class="panel stats">
-        <div class="stat">
-          <div class="stat-label">COUNTRIES</div>
-          <div class="stat-value" id="countries">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">GIFTS (EST)</div>
-          <div class="stat-value" id="gifts">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">DISTANCE</div>
-          <div class="stat-value" id="distance">0 mi</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">SPEED</div>
-          <div class="stat-value" id="speed">—</div>
-        </div>
+      <div class="map-hint">Drag to rotate • Scroll to zoom</div>
+      <div class="map-controls">
+        <button id="cinematicBtn" title="Cinematic Mode">🎬</button><button id="audioBtn" title="Sound">🔇</button><button id="sunModeBtn" title="Day/Night">◐</button><button id="followBtn" class="active" title="Follow Santa">🎥</button><button id="zoomInBtn" title="Zoom In">+</button><button id="zoomOutBtn" title="Zoom Out">−</button>
       </div>
     </div>
   </div>
-
-  <div class="bottom">
-    <div class="panel location-card">
-      <div class="eyebrow">Current Location</div>
-      <div class="location-name" id="location">North Pole 🎄</div>
-      <div class="location-detail" id="coordinates">Awaiting takeoff • 90.00°, 0.00°</div>
-      
-      <div class="route-line">
-        <div class="route-fill" id="routeFill"></div>
-      </div>
-      <div class="route-meta">
-        <span>Kiritimati</span>
-        <span id="routePercent">0% COMPLETE</span>
-        <span>Hawaii</span>
+  <div class="sidebar">
+    <div class="panel status-card">
+      <div class="status-heading"><h2>Mission Status</h2><div class="mini-tag" id="missionTag"></div></div>
+      <div class="main-status" id="mainStatus"></div><div class="status-copy" id="statusCopy"></div>
+      <div class="countdown">
+        <div class="time-box"><div class="time-num" id="days"></div><div class="time-label">DAYS</div></div>
+        <div class="time-box"><div class="time-num" id="hours"></div><div class="time-label">HRS</div></div>
+        <div class="time-box"><div class="time-num" id="minutes"></div><div class="time-label">MIN</div></div>
+        <div class="time-box"><div class="time-num" id="seconds"></div><div class="time-label">SEC</div></div>
       </div>
     </div>
-
-    <div class="panel controls">
-      <h2 class="section-title">Simulator Controls</h2>
-      <div class="button-row">
-        <button class="primary" id="previewBtn">Run 2-Min Simulation</button>
-        <button class="secondary" id="resetBtn">Reset Systems</button>
-      </div>
-      <div class="note">Simulation compresses the 24-hour global route into a fast-forward preview.</div>
+    <div class="panel stats">
+      <div class="stat"><div class="stat-label">COUNTRIES & TERRITORIES</div><div class="stat-value" id="countries">0</div></div>
+      <div class="stat"><div class="stat-label">GIFTS (EST)</div><div class="stat-value" id="gifts">0</div></div>
+      <div class="stat"><div class="stat-label">DISTANCE</div><div class="stat-value" id="distance">0 mi</div></div>
+      <div class="stat"><div class="stat-label">SPEED</div><div class="stat-value" id="speed">—</div></div>
     </div>
   </div>
 </div>
+<div class="bottom">
+  <div class="panel location-card">
+    <div class="eyebrow">Current Location</div><div class="location-name" id="location"></div><div class="location-detail" id="coordinates"></div>
+    <div class="route-line"><div class="route-fill" id="routeFill"></div></div>
+    <div class="route-meta"><span>Kiritimati</span><span id="routePercent"></span><span>North Pole</span></div>
+  </div>
+  <div class="panel feed"><h2 class="section-title">Activity feed</h2><div id="activityFeed"></div></div>
+  <div class="panel controls">
+    <h2 class="section-title">Simulator Controls</h2>
+    <div class="button-row"><button class="primary" id="previewBtn">Run 2-Min Simulation</button><button class="secondary" id="resetBtn">Reset</button></div>
+  </div>
+</div>
+</div>
 
-<script type="module" src="script.js"></script>
+<script type="text/plain" id="engine">
+const DAY = 86400000, PREVIEW = 120000;
+const offset = (Date.parse(new URLSearchParams(location.search).get('now')) || Date.now()) - Date.now();
+const total = cumulativeDistance;
+const seen = new Set(), alias = { PNG: 'Papua New Guinea', DR: 'Dominican Republic', 'Hong Kong': 'China', Macau: 'China', 'Santiago de Cuba': 'Cuba' };
+for (const s of stops) { const c = s.name.split(', ').pop(); if (s.name !== 'North Pole') seen.add(alias[c] || c); s.countries = seen.size; }
+let previewStart = null, mode = 'standby', missionActive = false, shown = -1;
+const text = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; };
+const miles = m => Math.round(m).toLocaleString() + ' mi';
+function feed(msg) {
+  const d = document.createElement('div'); d.className = 'feed-item'; d.textContent = msg;
+  $('activityFeed').prepend(d);
+  while ($('activityFeed').children.length > 5) $('activityFeed').lastElementChild.remove();
+}
+function label(i) { cityLabels.forEach((l, n) => { l.active = n === i; l.el.classList.toggle('active', l.active); }); }
+function status(tag, net, main, copy) { text('missionTag', tag); text('networkState', net); text('mainStatus', main); text('statusCopy', copy); text('mapStatus', net); }
+function render(frac) {
+  const done = frac >= 1, target = Math.min(1, frac) * total;
+  let i = 0; while (i < stops.length - 1 && stops[i + 1].dist <= target) i++;
+  const a = stops[i], b = stops[Math.min(i + 1, stops.length - 1)];
+  const p = b.dist > a.dist ? (target - a.dist) / (b.dist - a.dist) : 0;
+  let lat = a.lat, lng = a.lng;
+  const u = latLngToVec(a.lat, a.lng, 1), v = latLngToVec(b.lat, b.lng, 1), ang = u.angleTo(v);
+  if (!done && ang > 1e-6) {
+    u.applyAxisAngle(v.clone().crossVectors(u, v).normalize(), ang * p);
+    lat = THREE.MathUtils.radToDeg(Math.asin(THREE.MathUtils.clamp(u.y, -1, 1)));
+    lng = ((THREE.MathUtils.radToDeg(Math.atan2(u.z, -u.x)) + 360) % 360) - 180;
+  }
+  setSanta(lat, lng);
+  if (followSanta && !isDragging) {
+    targetRotX = THREE.MathUtils.clamp(THREE.MathUtils.degToRad(lat) * 0.85, -1.25, 1.25);
+    const goal = THREE.MathUtils.degToRad(-lng - 90), turn = Math.PI * 2;
+    targetRotY = goal + Math.round((targetRotY - goal) / turn) * turn;
+  }
+  if (i !== shown) { if (i > 0 && !done) feed('🎁 Delivered to ' + a.name); label(i); shown = i; }
+  text('location', a.name); text('coordinates', lat.toFixed(2) + '°, ' + lng.toFixed(2) + '° • ' + a.detail);
+  text('countries', String(a.countries));
+  text('gifts', ((a.gifts + (b.gifts - a.gifts) * p) / 1e6).toFixed(1) + 'M');
+  text('distance', miles(target)); text('speed', done ? '—' : miles(total / 24) + '/h');
+  $('routeFill').style.width = target / total * 100 + '%';
+  text('routePercent', Math.floor(target / total * 100) + '% COMPLETE');
+  $('nextStopHud').classList.toggle('active', !done);
+  if (done) return;
+  text('hudDestination', b.short);
+  text('hudLocalTime', new Date(LAUNCH_UTC + b.dist / total * DAY + b.lng / 15 * 3600000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) + ' SOLAR TIME');
+  text('hudMiles', miles(b.dist - target));
+  const sec = Math.max(1, Math.round((b.dist - target) / total * (mode === 'preview' ? PREVIEW : DAY) / 1000));
+  text('hudTime', Math.floor(sec / 60) + 'm ' + sec % 60 + 's');
+}
+function setMode(next) {
+  if (next === mode) return;
+  mode = next; shown = -1; missionActive = next !== 'complete';
+  if (missionActive) {
+    autoRotate = false; followSanta = true; $('followBtn').classList.add('active');
+    status('IN FLIGHT', next === 'live' ? 'MISSION ACTIVE' : 'SIMULATION', 'Santa is on his way!', next === 'live' ? 'Following Santa live.' : 'A 2-minute preview.');
+    feed('🚀 Santa has departed!');
+  } else status('COMPLETE', 'MISSION COMPLETE', 'Merry Christmas! 🎄', 'Santa is back at the North Pole.');
+}
+function tick() {
+  const t = Date.now() + offset, left = Math.max(0, LAUNCH_UTC - t);
+  const parts = { days: left / DAY, hours: left / 3600000 % 24, minutes: left / 60000 % 60, seconds: left / 1000 % 60 };
+  for (const id in parts) text(id, String(Math.floor(parts[id])).padStart(2, '0'));
+  if (previewStart !== null) {
+    const f = (performance.now() - previewStart) / PREVIEW;
+    if (f < 1) { setMode('preview'); render(f); earthUniforms.sunDir.value.copy(getRealSunDirection(new Date(LAUNCH_UTC + f * DAY))); }
+    else { previewStart = null; setMode('complete'); render(1); }
+    return;
+  }
+  earthUniforms.sunDir.value.copy(getRealSunDirection(new Date(t)));
+  if (left > 0) return;
+  const f = (t - LAUNCH_UTC) / DAY; setMode(f < 1 ? 'live' : 'complete'); render(f);
+}
+function reset() {
+  previewStart = null; mode = 'standby'; missionActive = false; shown = -1; autoRotate = true;
+  setSanta(90, 0); label(stops.length - 1);
+  text('countries', '0'); text('gifts', '0'); text('distance', '0 mi'); text('speed', '—');
+  text('location', 'North Pole 🎄'); text('coordinates', 'Awaiting takeoff'); text('routePercent', '0% COMPLETE');
+  $('routeFill').style.width = '0%'; $('nextStopHud').classList.remove('active'); $('activityFeed').textContent = '';
+  status('STANDBY', 'SYSTEM READY', 'Santa is preparing…', 'Takeoff Dec 24 at 4:00 AM CST.');
+  tick();
+}
+canvas.addEventListener('pointermove', () => { if (isDragging) { followSanta = false; $('followBtn').classList.remove('active'); } });
+$('previewBtn').addEventListener('click', () => { reset(); previewStart = performance.now(); tick(); });
+$('resetBtn').addEventListener('click', reset);
+reset(); setInterval(tick, 100);
+</script>
+
+<script type="module">
+try {
+  const res = await fetch('script.js');
+  if (!res.ok) throw new Error('script.js not found');
+  let js = await res.text();
+  const start = js.indexOf('let previewTimer'), end = js.indexOf('const tmpWorld');
+  if (start < 0 || end < 0) throw new Error('script.js is not the original version');
+  js = js.slice(0, start) + document.getElementById('engine').textContent + js.slice(end);
+  js = js.replace(/function getRealSunDirection\(\) \{\s*const now = new Date\(\);/, 'function getRealSunDirection(now = new Date()) {');
+  await import(URL.createObjectURL(new Blob([js], { type: 'text/javascript' })));
+} catch (e) {
+  document.getElementById('globeLoading').textContent = 'Error: ' + e.message;
+}
+</script>
 </body>
 </html>
