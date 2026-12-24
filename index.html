@@ -12,7 +12,10 @@
     <header>
       <div class="brand">
         <div class="brand-mark">🎅</div>
-        <div><h1>SANTA TRACKER <span style="color:#ffd477">2026</span></h1><div class="subtitle">NORTH POLE • GLOBAL TRACKING NETWORK</div></div>
+        <div>
+          <h1>SANTA TRACKER <span style="color:#ffd477">2026</span></h1>
+          <div class="subtitle">NORTH POLE • GLOBAL TRACKING NETWORK</div>
+        </div>
       </div>
       <div class="live-pill"><span class="live-dot"></span><span id="networkState">SYSTEM READY</span></div>
     </header>
@@ -20,10 +23,23 @@
     <section class="hero">
       <div class="panel map-panel">
         <div class="panel-head">
-          <div><div class="eyebrow">GLOBAL OPERATIONS</div><div class="map-title">Santa's journey around the world</div></div>
+          <div>
+            <div class="eyebrow">GLOBAL OPERATIONS</div>
+            <div class="map-title">Santa's journey around the world</div>
+          </div>
           <div class="map-status" id="mapStatus">AWAITING DEPARTURE<br>DEC 24 • 04:00 CST</div>
         </div>
-        <div id="map" aria-label="Interactive 3D Earth globe. Drag to rotate and scroll to zoom."><div class="globe-loading" id="globeLoading">🌍 Loading Earth...</div></div>
+        <div id="map" aria-label="Interactive 3D Earth globe. Drag to rotate and scroll to zoom.">
+          <div class="globe-loading" id="globeLoading">🌍 Loading Earth...</div>
+          <div id="labelsLayer" aria-hidden="true"></div>
+          <div class="map-controls">
+            <button id="zoomInBtn" title="Zoom in" aria-label="Zoom in">+</button>
+            <button id="zoomOutBtn" title="Zoom out" aria-label="Zoom out">−</button>
+            <button id="followBtn" class="active" title="Follow Santa" aria-label="Toggle follow Santa">⌖</button>
+            <button id="sunModeBtn" title="Cycle Day/Night mode" aria-label="Cycle Day/Night mode">◐</button>
+          </div>
+          <div class="map-hint">Drag to rotate • Scroll or pinch to zoom closer for city names</div>
+        </div>
       </div>
 
       <aside class="sidebar">
@@ -42,7 +58,7 @@
 
         <section class="panel">
           <div class="stats">
-            <div class="stat"><div class="stat-label">COUNTRIES VISITED</div><div class="stat-value" id="countries">0</div></div>
+            <div class="stat"><div class="stat-label">STOPS VISITED</div><div class="stat-value" id="countries">0</div></div>
             <div class="stat"><div class="stat-label">GIFTS DELIVERED</div><div class="stat-value" id="gifts">0</div></div>
             <div class="stat"><div class="stat-label">DISTANCE TRAVELED</div><div class="stat-value" id="distance">0 km</div></div>
             <div class="stat"><div class="stat-label">FLIGHT SPEED</div><div class="stat-value" id="speed">—</div></div>
@@ -52,7 +68,7 @@
         <section class="panel location-card">
           <div class="eyebrow">CURRENT LOCATION</div>
           <div class="location-name" id="location">North Pole 🎄</div>
-          <div class="location-detail" id="coordinates">Awaiting takeoff • Coordinates unavailable</div>
+          <div class="location-detail" id="coordinates">Awaiting takeoff • 90.00°, 0.00°</div>
           <div class="route-line"><div class="route-fill" id="routeFill"></div></div>
           <div class="route-meta"><span>DEPARTURE: KIRIBATI</span><span id="routePercent">0% COMPLETE</span></div>
         </section>
