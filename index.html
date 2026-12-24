@@ -30,8 +30,17 @@
           <div class="map-status" id="mapStatus">AWAITING DEPARTURE<br>DEC 24 • 04:00 CST</div>
         </div>
         <div id="map" aria-label="Interactive 3D Earth globe. Drag to rotate and scroll to zoom.">
+          
+          <!-- Next Stop HUD Overlay -->
+          <div id="nextStopHud" class="next-stop-hud">
+            <div class="hud-eyebrow">HEADING TO</div>
+            <div id="hudDestination" class="hud-dest">--</div>
+            <div class="hud-meta"><span id="hudTime">--</span> • <span id="hudMiles">--</span></div>
+          </div>
+
           <div class="globe-loading" id="globeLoading">🌍 Loading Earth...</div>
           <div id="labelsLayer" aria-hidden="true"></div>
+          
           <div class="map-controls">
             <button id="zoomInBtn" title="Zoom in" aria-label="Zoom in">+</button>
             <button id="zoomOutBtn" title="Zoom out" aria-label="Zoom out">−</button>
@@ -60,7 +69,7 @@
           <div class="stats">
             <div class="stat"><div class="stat-label">STOPS VISITED</div><div class="stat-value" id="countries">0</div></div>
             <div class="stat"><div class="stat-label">GIFTS DELIVERED</div><div class="stat-value" id="gifts">0</div></div>
-            <div class="stat"><div class="stat-label">DISTANCE TRAVELED</div><div class="stat-value" id="distance">0 km</div></div>
+            <div class="stat"><div class="stat-label">DISTANCE TRAVELED</div><div class="stat-value" id="distance">0 mi</div></div>
             <div class="stat"><div class="stat-label">FLIGHT SPEED</div><div class="stat-value" id="speed">—</div></div>
           </div>
         </section>
