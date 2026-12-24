@@ -34,18 +34,18 @@ h1 { margin:0; font-size:clamp(20px,3vw,29px); letter-spacing:.07em; }
 /* Interactive Map */
 #map {
   flex:1; min-height:500px; position:relative; overflow:hidden; cursor:grab;
-  touch-action:none; /* Prevents page scroll when zooming/panning on mobile */
+  touch-action:none;
   background:radial-gradient(ellipse at center,#102c4a 0%,#061426 58%,#020813 100%);
 }
 #map:active { cursor:grabbing; }
 #map canvas { display:block; width:100%; height:100%; outline:none; }
 .globe-loading { position:absolute; inset:0; display:grid; place-items:center; color:#c6dcf5; font-size:13px; letter-spacing:.08em; pointer-events:none; z-index:4; background:#020813c9; transition:opacity 0.4s; }
 
-/* Projected 3D City Labels */
+/* Projected 3D City Labels (Dots removed, text centered exactly on the coordinates) */
 #labelsLayer { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:2; }
 .city-label {
   position:absolute;
-  transform:translate(-50%, -140%);
+  transform:translate(-50%, -50%);
   white-space:nowrap;
   font-size:11px;
   font-weight:700;
@@ -67,11 +67,6 @@ h1 { margin:0; font-size:clamp(20px,3vw,29px); letter-spacing:.07em; }
   box-shadow:0 0 16px rgba(255, 212, 119, 0.25);
   z-index:3;
 }
-.city-label::after {
-  content:''; position:absolute; left:50%; bottom:-6px; transform:translateX(-50%);
-  width:5px; height:5px; border-radius:50%; background:var(--blue); box-shadow:0 0 6px var(--blue);
-}
-.city-label.active::after { background:var(--gold); box-shadow:0 0 8px var(--gold); }
 
 /* On-screen controls */
 .map-controls { position:absolute; right:14px; bottom:14px; display:flex; flex-direction:column; gap:8px; z-index:3; }
