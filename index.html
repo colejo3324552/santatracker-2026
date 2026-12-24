@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#071426" />
   <title>Santa Tracker 2026</title>
-  <link rel="preconnect" href="https://unpkg.com">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -25,7 +23,7 @@
           <div><div class="eyebrow">GLOBAL OPERATIONS</div><div class="map-title">Santa's journey around the world</div></div>
           <div class="map-status" id="mapStatus">AWAITING DEPARTURE<br>DEC 24 • 04:00 CST</div>
         </div>
-        <div id="map" aria-label="Interactive world map showing Santa's route"></div>
+        <div id="map" aria-label="Interactive 3D Earth globe. Drag to rotate and scroll to zoom."><div class="globe-loading" id="globeLoading">🌍 Loading Earth...</div></div>
       </div>
 
       <aside class="sidebar">
@@ -78,10 +76,9 @@
         <p class="note">Preview mode lets you test the animation before Christmas. It is a simulation, not real GPS data. The official countdown targets midnight on December 25 in Kiritimati (UTC+14), which is 4:00 AM Central Standard Time on December 24.</p>
       </section>
     </section>
-    <footer>© 2026 Santa Tracker • A festive independent project • Map data © OpenStreetMap contributors</footer>
+    <footer>© 2026 Santa Tracker • A festive independent project • 3D globe imagery</footer>
   </main>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
