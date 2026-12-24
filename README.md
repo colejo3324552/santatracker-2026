@@ -1,17 +1,14 @@
-# Santa Tracker 2026
+# Santa Tracker 2026 (3D globe)
 
-A GitHub Pages Santa-tracking simulation with an interactive 3D Earth globe.
+Upload all four files in this folder to the root of your GitHub repository and allow GitHub Pages to publish from `main` / root.
 
-## Files
-- `index.html` — page structure
-- `styles.css` — styling
-- `script.js` — Three.js globe, countdown, route animation and demo statistics
+## Globe loading
+The Earth surface is generated locally in the browser with a small built-in canvas texture. It does not download a large Earth image and does not need an API key. The Three.js rendering library is loaded from jsDelivr, so an internet connection is still needed to load the 3D engine.
 
-## Publish
-Upload all four files to the repository root. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then Save.
+## Controls
+- Drag the globe to rotate it.
+- Scroll to zoom in and out.
+- Use **Preview Santa's route** to test the route animation.
+- Use **Reset preview** to return to the starting state.
 
-## 3D globe
-Uses Three.js and a public Earth texture. No API key or account is required. Internet access is needed to load Three.js and the Earth texture. Drag to rotate the globe and use the mouse wheel to zoom.
-
-## Important
-The Santa route and delivery statistics are a fictional demo simulation, not real GPS tracking. The countdown targets midnight on December 25 in Kiritimati (UTC+14).
+The route preview is a simulation, not live GPS data.

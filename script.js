@@ -23,10 +23,36 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x020813);
 const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.z=7.1;
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;$('map').appendChild(renderer.domElement);
 const world=new THREE.Group();scene.add(world);
-const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
-const earthMap=loader.load('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',()=>{$('globeLoading')?.remove();},undefined,()=>{const el=$('globeLoading');if(el)el.textContent='Earth texture failed to load. Check your internet connection.';});
-earthMap.colorSpace=THREE.SRGBColorSpace;
-const earth=new THREE.Mesh(new THREE.SphereGeometry(2,96,96),new THREE.MeshPhongMaterial({map:earthMap,shininess:10}));world.add(earth);
+// Build a lightweight Earth texture locally. No large image download is needed.
+function makeEarthTexture(){
+  const texCanvas=document.createElement('canvas');texCanvas.width=1024;texCanvas.height=512;
+  const ctx=texCanvas.getContext('2d');
+  const ocean=ctx.createLinearGradient(0,0,0,512);ocean.addColorStop(0,'#174b70');ocean.addColorStop(.5,'#0b3558');ocean.addColorStop(1,'#082744');ctx.fillStyle=ocean;ctx.fillRect(0,0,1024,512);
+  // Subtle latitude/longitude grid.
+  ctx.strokeStyle='rgba(135,205,235,.15)';ctx.lineWidth=1;
+  for(let lon=0;lon<=360;lon+=30){const x=lon/360*1024;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,512);ctx.stroke();}
+  for(let lat= -60;lat<=60;lat+=30){const y=(90-lat)/180*512;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1024,y);ctx.stroke();}
+  // Simplified continent silhouettes in equirectangular coordinates (longitude, latitude).
+  const land=[
+    [[-168,70],[-150,72],[-132,58],[-125,49],[-124,40],[-117,32],[-108,24],[-98,18],[-87,16],[-82,25],[-80,32],[-70,45],[-58,52],[-62,62],[-80,70],[-100,73],[-120,72],[-140,70]],
+    [[-81,12],[-70,10],[-60,5],[-50,-2],[-44,-10],[-48,-23],[-54,-33],[-62,-45],[-70,-55],[-76,-40],[-78,-20]],
+    [[-10,72],[10,72],[30,65],[48,58],[60,50],[55,40],[45,35],[38,25],[30,10],[20,-5],[15,-20],[5,-34],[-5,-30],[-15,-10],[-18,5],[-10,20],[-17,35],[-10,48],[-20,60]],
+    [[35,72],[60,70],[90,72],[120,65],[145,58],[160,50],[150,40],[135,35],[125,25],[115,18],[105,5],[95,8],[85,20],[75,8],[65,20],[55,25],[45,35],[35,45],[30,58]],
+    [[112,-11],[130,-12],[145,-18],[153,-28],[145,-39],[132,-43],[116,-35],[113,-23]],
+    [[-52,82],[-35,78],[-22,68],[-30,60],[-45,59],[-55,68]],
+    [[-180,-60],[-150,-68],[-100,-72],[-50,-70],[0,-74],[50,-70],[100,-72],[150,-68],[180,-60]]
+  ];
+  // Remove the placeholder entry and draw the valid land polygons.
+  land.pop();
+  ctx.fillStyle='#65a879';ctx.strokeStyle='rgba(190,231,173,.75)';ctx.lineWidth=2;
+  for(const poly of land){ctx.beginPath();poly.forEach(([lon,lat],i)=>{const x=(lon+180)/360*1024,y=(90-lat)/180*512;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.fill();ctx.stroke();}
+  // Antarctica.
+  ctx.fillStyle='#c5d9d8';ctx.beginPath();ctx.moveTo(0,478);ctx.lineTo(120,468);ctx.lineTo(260,478);ctx.lineTo(430,470);ctx.lineTo(620,480);ctx.lineTo(800,470);ctx.lineTo(1024,480);ctx.lineTo(1024,512);ctx.lineTo(0,512);ctx.closePath();ctx.fill();
+  const texture=new THREE.CanvasTexture(texCanvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();return texture;
+}
+const earthMap=makeEarthTexture();
+const earth=new THREE.Mesh(new THREE.SphereGeometry(2,96,96),new THREE.MeshPhongMaterial({map:earthMap,shininess:12}));world.add(earth);
+$('globeLoading')?.remove();
 scene.add(new THREE.AmbientLight(0x9bbce8,1.15));const sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(-4,2,5);scene.add(sun);
 world.add(new THREE.Mesh(new THREE.SphereGeometry(2.055,96,96),new THREE.MeshBasicMaterial({color:0x4caaff,transparent:true,opacity:.13,side:THREE.BackSide})));
 const starPos=[];for(let i=0;i<1500;i++){const r=THREE.MathUtils.randFloat(9,25),t=Math.random()*Math.PI*2,p=Math.acos(THREE.MathUtils.randFloatSpread(2));starPos.push(r*Math.sin(p)*Math.cos(t),r*Math.cos(p),r*Math.sin(p)*Math.sin(t));}
