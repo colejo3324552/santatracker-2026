@@ -5,24 +5,68 @@ const EARTH_R = 2.0;
 const MIN_ZOOM = 2.35;
 const MAX_ZOOM = 10.5;
 
+// Massive 60-stop route spanning the entire globe
 const stops = [
-  { name: "Kiritimati, Kiribati", short: "Kiritimati", detail: "The first stop • UTC+14", lat: 1.8721, lng: -157.4278, gifts: 120000 },
-  { name: "Samoa", short: "Samoa", detail: "South Pacific", lat: -13.759, lng: -172.1046, gifts: 180000 },
-  { name: "Auckland, New Zealand", short: "Auckland", detail: "New Zealand", lat: -36.8509, lng: 174.7645, gifts: 420000 },
-  { name: "Sydney, Australia", short: "Sydney", detail: "Australia", lat: -33.8688, lng: 151.2093, gifts: 950000 },
-  { name: "Tokyo, Japan", short: "Tokyo", detail: "East Asia", lat: 35.6762, lng: 139.6503, gifts: 1600000 },
-  { name: "Singapore", short: "Singapore", detail: "Southeast Asia", lat: 1.3521, lng: 103.8198, gifts: 2100000 },
-  { name: "New Delhi, India", short: "New Delhi", detail: "South Asia", lat: 28.6139, lng: 77.209, gifts: 2900000 },
-  { name: "Dubai, UAE", short: "Dubai", detail: "Middle East", lat: 25.2048, lng: 55.2708, gifts: 3400000 },
-  { name: "Cairo, Egypt", short: "Cairo", detail: "North Africa", lat: 30.0444, lng: 31.2357, gifts: 3900000 },
-  { name: "Paris, France", short: "Paris", detail: "Western Europe", lat: 48.8566, lng: 2.3522, gifts: 5100000 },
-  { name: "London, United Kingdom", short: "London", detail: "United Kingdom", lat: 51.5072, lng: -0.1276, gifts: 5700000 },
-  { name: "Nuuk, Greenland", short: "Nuuk", detail: "Greenland", lat: 64.1814, lng: -51.6941, gifts: 6100000 },
-  { name: "New York, USA", short: "New York", detail: "North America", lat: 40.7128, lng: -74.006, gifts: 8500000 },
-  { name: "Chicago, USA", short: "Chicago", detail: "Central United States", lat: 41.8781, lng: -87.6298, gifts: 9300000 },
-  { name: "Los Angeles, USA", short: "Los Angeles", detail: "Western United States", lat: 34.0522, lng: -118.2437, gifts: 10100000 },
-  { name: "Honolulu, USA", short: "Honolulu", detail: "Hawaii", lat: 21.3099, lng: -157.8581, gifts: 10600000 },
-  { name: "North Pole", short: "North Pole", detail: "Mission complete • Back home", lat: 90, lng: 0, gifts: 11000000 }
+  { name: "Kiritimati, Kiribati", short: "Kiritimati", detail: "The first stop • UTC+14", lat: 1.8721, lng: -157.4278, gifts: 600000 },
+  { name: "Apia, Samoa", short: "Apia", detail: "South Pacific", lat: -13.8333, lng: -171.7667, gifts: 1750000 },
+  { name: "Suva, Fiji", short: "Suva", detail: "Melanesia", lat: -18.1416, lng: 178.4419, gifts: 3900000 },
+  { name: "Auckland, New Zealand", short: "Auckland", detail: "North Island", lat: -36.8509, lng: 174.7645, gifts: 7250000 },
+  { name: "Wellington, New Zealand", short: "Wellington", detail: "Capital City", lat: -41.2865, lng: 174.7762, gifts: 10500000 },
+  { name: "Sydney, Australia", short: "Sydney", detail: "East Coast", lat: -33.8688, lng: 151.2093, gifts: 22500000 },
+  { name: "Melbourne, Australia", short: "Melbourne", detail: "Victoria", lat: -37.8136, lng: 144.9631, gifts: 34000000 },
+  { name: "Port Moresby, PNG", short: "Port Moresby", detail: "Papua New Guinea", lat: -9.4438, lng: 147.1803, gifts: 41000000 },
+  { name: "Tokyo, Japan", short: "Tokyo", detail: "East Asia", lat: 35.6762, lng: 139.6503, gifts: 75000000 },
+  { name: "Kyoto, Japan", short: "Kyoto", detail: "Kansai Region", lat: 35.0116, lng: 135.7681, gifts: 92500000 },
+  { name: "Seoul, South Korea", short: "Seoul", detail: "Korean Peninsula", lat: 37.5665, lng: 126.9780, gifts: 120000000 },
+  { name: "Beijing, China", short: "Beijing", detail: "North China", lat: 39.9042, lng: 116.4074, gifts: 190000000 },
+  { name: "Shanghai, China", short: "Shanghai", detail: "East China", lat: 31.2304, lng: 121.4737, gifts: 275000000 },
+  { name: "Taipei, Taiwan", short: "Taipei", detail: "East Asia", lat: 25.0330, lng: 121.5654, gifts: 310000000 },
+  { name: "Manila, Philippines", short: "Manila", detail: "Southeast Asia", lat: 14.5995, lng: 120.9842, gifts: 375000000 },
+  { name: "Jakarta, Indonesia", short: "Jakarta", detail: "Java", lat: -6.2088, lng: 106.8456, gifts: 460000000 },
+  { name: "Singapore", short: "Singapore", detail: "Malay Peninsula", lat: 1.3521, lng: 103.8198, gifts: 525000000 },
+  { name: "Kuala Lumpur, Malaysia", short: "Kuala Lumpur", detail: "Malaysia", lat: 3.1390, lng: 101.6869, gifts: 590000000 },
+  { name: "Bangkok, Thailand", short: "Bangkok", detail: "Southeast Asia", lat: 13.7563, lng: 100.5018, gifts: 675000000 },
+  { name: "Dhaka, Bangladesh", short: "Dhaka", detail: "South Asia", lat: 23.8103, lng: 90.4125, gifts: 800000000 },
+  { name: "Kathmandu, Nepal", short: "Kathmandu", detail: "Himalayas", lat: 27.7172, lng: 85.3240, gifts: 840000000 },
+  { name: "New Delhi, India", short: "New Delhi", detail: "North India", lat: 28.6139, lng: 77.2090, gifts: 1050000000 },
+  { name: "Mumbai, India", short: "Mumbai", detail: "West Coast India", lat: 19.0760, lng: 72.8777, gifts: 1300000000 },
+  { name: "Karachi, Pakistan", short: "Karachi", detail: "Arabian Sea Coast", lat: 24.8607, lng: 67.0011, gifts: 1475000000 },
+  { name: "Dubai, UAE", short: "Dubai", detail: "Middle East", lat: 25.2048, lng: 55.2708, gifts: 1550000000 },
+  { name: "Riyadh, Saudi Arabia", short: "Riyadh", detail: "Arabian Peninsula", lat: 24.7136, lng: 46.6753, gifts: 1675000000 },
+  { name: "Nairobi, Kenya", short: "Nairobi", detail: "East Africa", lat: -1.2921, lng: 36.8219, gifts: 1900000000 },
+  { name: "Cairo, Egypt", short: "Cairo", detail: "North Africa", lat: 30.0444, lng: 31.2357, gifts: 2100000000 },
+  { name: "Athens, Greece", short: "Athens", detail: "Southern Europe", lat: 37.9838, lng: 23.7275, gifts: 2225000000 },
+  { name: "Istanbul, Turkey", short: "Istanbul", detail: "Eurasia", lat: 41.0082, lng: 28.9784, gifts: 2400000000 },
+  { name: "Rome, Italy", short: "Rome", detail: "Mediterranean", lat: 41.9028, lng: 12.4964, gifts: 2550000000 },
+  { name: "Berlin, Germany", short: "Berlin", detail: "Central Europe", lat: 52.5200, lng: 13.4050, gifts: 2725000000 },
+  { name: "Paris, France", short: "Paris", detail: "Western Europe", lat: 48.8566, lng: 2.3522, gifts: 2900000000 },
+  { name: "Madrid, Spain", short: "Madrid", detail: "Iberian Peninsula", lat: 40.4168, lng: -3.7038, gifts: 3075000000 },
+  { name: "London, UK", short: "London", detail: "United Kingdom", lat: 51.5072, lng: -0.1276, gifts: 3250000000 },
+  { name: "Dublin, Ireland", short: "Dublin", detail: "Ireland", lat: 53.3498, lng: -6.2603, gifts: 3350000000 },
+  { name: "Reykjavik, Iceland", short: "Reykjavik", detail: "North Atlantic", lat: 64.1466, lng: -21.9426, gifts: 3400000000 },
+  { name: "Nuuk, Greenland", short: "Nuuk", detail: "Greenland", lat: 64.1814, lng: -51.6941, gifts: 3450000000 },
+  { name: "Rio de Janeiro, Brazil", short: "Rio", detail: "South America", lat: -22.9068, lng: -43.1729, gifts: 3750000000 },
+  { name: "São Paulo, Brazil", short: "São Paulo", detail: "Brazil", lat: -23.5505, lng: -46.6333, gifts: 4100000000 },
+  { name: "Buenos Aires, Argentina", short: "Buenos Aires", detail: "Argentina", lat: -34.6037, lng: -58.3816, gifts: 4300000000 },
+  { name: "Santiago, Chile", short: "Santiago", detail: "Andes", lat: -33.4489, lng: -70.6693, gifts: 4475000000 },
+  { name: "Lima, Peru", short: "Lima", detail: "Pacific Coast", lat: -12.0464, lng: -77.0428, gifts: 4650000000 },
+  { name: "Bogotá, Colombia", short: "Bogotá", detail: "Colombia", lat: 4.7110, lng: -74.0721, gifts: 4875000000 },
+  { name: "Panama City, Panama", short: "Panama City", detail: "Central America", lat: 8.9824, lng: -79.5199, gifts: 4975000000 },
+  { name: "San José, Costa Rica", short: "San José", detail: "Central America", lat: 9.9281, lng: -84.0907, gifts: 5050000000 },
+  { name: "Mexico City, Mexico", short: "Mexico City", detail: "North America", lat: 19.4326, lng: -99.1332, gifts: 5500000000 },
+  { name: "Miami, USA", short: "Miami", detail: "Florida", lat: 25.7617, lng: -80.1918, gifts: 5750000000 },
+  { name: "New York, USA", short: "New York", detail: "East Coast USA", lat: 40.7128, lng: -74.0060, gifts: 6250000000 },
+  { name: "Toronto, Canada", short: "Toronto", detail: "Canada", lat: 43.6510, lng: -79.3470, gifts: 6500000000 },
+  { name: "Chicago, USA", short: "Chicago", detail: "Midwest USA", lat: 41.8781, lng: -87.6298, gifts: 6800000000 },
+  { name: "Houston, USA", short: "Houston", detail: "Texas", lat: 29.7604, lng: -95.3698, gifts: 7100000000 },
+  { name: "Denver, USA", short: "Denver", detail: "Rocky Mountains", lat: 39.7392, lng: -104.9903, gifts: 7350000000 },
+  { name: "Los Angeles, USA", short: "Los Angeles", detail: "Southern California", lat: 34.0522, lng: -118.2437, gifts: 7750000000 },
+  { name: "San Francisco, USA", short: "San Francisco", detail: "Northern California", lat: 37.7749, lng: -122.4194, gifts: 8050000000 },
+  { name: "Seattle, USA", short: "Seattle", detail: "Pacific Northwest", lat: 47.6062, lng: -122.3321, gifts: 8250000000 },
+  { name: "Vancouver, Canada", short: "Vancouver", detail: "British Columbia", lat: 49.2827, lng: -123.1207, gifts: 8400000000 },
+  { name: "Anchorage, USA", short: "Anchorage", detail: "Alaska", lat: 61.2181, lng: -149.9003, gifts: 8550000000 },
+  { name: "Honolulu, USA", short: "Honolulu", detail: "Hawaii", lat: 21.3099, lng: -157.8581, gifts: 8750000000 },
+  { name: "North Pole", short: "North Pole", detail: "Mission complete • Back home", lat: 90, lng: 0, gifts: 9000000000 }
 ];
 
 const $ = id => document.getElementById(id);
@@ -274,15 +318,9 @@ world.add(new THREE.Line(
   new THREE.LineBasicMaterial({ color: 0xffd477, transparent: true, opacity: 0.45 })
 ));
 
-// City dots & HTML labels
-const markerGeo = new THREE.SphereGeometry(0.022, 12, 12);
-const markerMat = new THREE.MeshBasicMaterial({ color: 0x55b8ff });
+// HTML labels (3D dots removed)
 const cityLabels = stops.map((stop, idx) => {
   const pos = latLngToVec(stop.lat, stop.lng, EARTH_R + 0.025);
-  const dot = new THREE.Mesh(markerGeo, markerMat);
-  dot.position.copy(pos);
-  world.add(dot);
-
   const el = document.createElement('div');
   el.className = 'city-label'; el.textContent = stop.short;
   labelsLayer.appendChild(el);
@@ -437,7 +475,9 @@ function showStop(i, p = 0) {
   $('coordinates').textContent = `${lat.toFixed(2)}°, ${lng.toFixed(2)}° • ${a.detail}`;
   $('countries').textContent = String(i + 1);
   $('gifts').textContent = (Math.round(a.gifts / 100000) / 10).toFixed(1) + 'M';
-  $('distance').textContent = Math.round(i * 1800 + p * 1800).toLocaleString() + ' km';
+  
+  // Calculate running distance over 60 stops
+  $('distance').textContent = Math.round(i * 1250 + p * 1250).toLocaleString() + ' km';
   $('speed').textContent = '25,000 km/h';
   
   const pct = Math.min(100, ((i + p) / (stops.length - 1)) * 100);
@@ -456,7 +496,7 @@ function startPreview() {
   setMissionStarted(); showStop(0, 0);
   
   previewTimer = setInterval(() => {
-    previewProgress += 0.04;
+    previewProgress += 0.06; // Slightly faster to accommodate 60 stops
     if (previewProgress >= 1) {
       previewProgress = 0; previewIndex++;
       if (previewIndex >= stops.length - 1) {
@@ -527,7 +567,7 @@ function animate() {
 
   renderer.render(scene, camera);
 
-  // Update HTML City Labels
+  // Update HTML City Labels (Transform changed to -50%, -50% to perfectly center)
   const w = mapEl.clientWidth, h = mapEl.clientHeight;
   const zoomRatio = THREE.MathUtils.clamp((5.8 - camera.position.z) / 2.2, 0, 1);
   
@@ -546,7 +586,7 @@ function animate() {
 
     tmpProj.copy(tmpWorld).project(camera);
     item.el.style.opacity = opacity.toFixed(2);
-    item.el.style.transform = `translate(${(tmpProj.x * 0.5 + 0.5) * w}px, ${(-tmpProj.y * 0.5 + 0.5) * h}px) translate(-50%, -135%)`;
+    item.el.style.transform = `translate(${(tmpProj.x * 0.5 + 0.5) * w}px, ${(-tmpProj.y * 0.5 + 0.5) * h}px) translate(-50%, -50%)`;
   }
 }
 animate();
